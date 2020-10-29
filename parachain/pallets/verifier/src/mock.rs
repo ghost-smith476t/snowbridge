@@ -77,7 +77,7 @@ pub fn new_tester() -> sp_io::TestExternalities {
 	let mut storage = system::GenesisConfig::default().build_storage::<MockRuntime>().unwrap();
 
 	GenesisConfig::<MockRuntime> {
-		key: Keyring::Ferdie.into()
+		key: Keyring::Ferdie.into(),
 	}.assimilate_storage(&mut storage).unwrap();
 
 	let mut ext: sp_io::TestExternalities = storage.into();
