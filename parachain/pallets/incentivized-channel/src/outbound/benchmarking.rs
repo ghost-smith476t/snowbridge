@@ -1,7 +1,4 @@
 //! IncentivizedOutboundChannel pallet benchmarking
-
-#![cfg(feature = "runtime-benchmarks")]
-
 use super::*;
 
 use sp_core::U256;
