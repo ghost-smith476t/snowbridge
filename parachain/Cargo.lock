@@ -3601,6 +3601,7 @@ dependencies = [
  "sp-keyring",
  "sp-runtime 7.0.0",
  "sp-std 5.0.0",
+ "xcm",
 ]
 
 [[package]]
@@ -3667,26 +3668,6 @@ dependencies = [
  "serde_json",
  "subxt",
  "tokio",
-]
-
-[[package]]
-name = "snowbridge-router"
-version = "0.1.1"
-dependencies = [
- "frame-benchmarking",
- "frame-support",
- "frame-system",
- "hex-literal",
- "parity-scale-codec",
- "scale-info",
- "serde",
- "snowbridge-core",
- "snowbridge-router-primitives",
- "sp-core 7.0.0",
- "sp-io 7.0.0",
- "sp-keyring",
- "sp-runtime 7.0.0",
- "sp-std 5.0.0",
 ]
 
 [[package]]
