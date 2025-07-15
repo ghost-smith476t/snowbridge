@@ -20,7 +20,7 @@ export const ksmLocationOnPolkadotAssetHub = {
     interior: { x1: [{ GlobalConsensus: { Kusama: null } }] },
 }
 
-const ethereumNetwork = (ethChainId: number) => ({
+export const ethereumNetwork = (ethChainId: number) => ({
     GlobalConsensus: { Ethereum: { chain_id: ethChainId } },
 })
 
@@ -1355,6 +1355,27 @@ export function isEthereumAsset(location: any): boolean {
 
 export function isNative(location: any) {
     return location.parents == DOT_LOCATION.parents && location.interior == DOT_LOCATION.interior
+}
+
+export const accountToLocation = (account: string) => {
+    let {
+        hexAddress,
+        address: { kind },
+    } = beneficiaryMultiAddress(account)
+    let beneficiaryLocation
+    switch (kind) {
+        case 1:
+            // 32 byte addresses
+            beneficiaryLocation = { accountId32: { id: hexAddress } }
+            break
+        case 2:
+            // 20 byte addresses
+            beneficiaryLocation = { accountKey20: { key: hexAddress } }
+            break
+        default:
+            throw Error(`Could not parse beneficiary address ${account}`)
+    }
+    return beneficiaryLocation
 }
 
 export function buildAssetHubERC20TransferFromParachainWithNativeFee(

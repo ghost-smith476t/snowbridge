@@ -65,6 +65,8 @@ export type DeliveryFee = {
     totalFeeInNative?: bigint
     assetHubExecutionFeeNative?: bigint
     returnToSenderExecutionFeeNative?: bigint
+    localExecutionFeeDOT?: bigint
+    ethereumExecutionFee?: bigint
 }
 
 export type FeeInfo = {
@@ -401,6 +403,7 @@ export enum ValidationReason {
     InsufficientNativeFee,
     DryRunApiNotAvailable,
     DryRunFailed,
+    InsufficientEtherBalance,
 }
 
 export type ValidationLog = {
